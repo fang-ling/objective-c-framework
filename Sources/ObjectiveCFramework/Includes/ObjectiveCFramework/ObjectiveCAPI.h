@@ -23,7 +23,16 @@
 
 C_ASSUME_NONNULL_BEGIN
 
+#define OBJECTIVE_C_DIRECT_METHOD __attribute__((objc_direct))
+
 #define _OBJECTIVE_C_ROOT_CLASS __attribute__((objc_root_class))
+
+#if DEBUG
+
+#define weakify(value) autoreleasepool {} __attribute__((objc_ownership(weak))) __typeof__(value) value ## _weak_ = (value);
+#define strongify(value) autoreleasepool {} __attribute__((objc_ownership(strong))) __typeof__(value) value = value ## _weak_;
+
+#endif
 
 /**
  * A pointer to an instance of a class.
@@ -236,17 +245,9 @@ extern CString sel_getName(ObjectiveCMethodSelector selector);
  */
 extern CBoolean sel_isEqual(ObjectiveCMethodSelector lhs, ObjectiveCMethodSelector rhs);
 
-#if !defined(nil)
+#define naught (id)0
 
-#define nil (id)0
-
-#endif
-
-#if !defined(Nil)
-
-#define Nil (Class)0
-
-#endif
+#define Naught (Class)0
 
 C_ASSUME_NONNULL_END
 
