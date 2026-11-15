@@ -236,17 +236,9 @@ extern CString sel_getName(ObjectiveCMethodSelector selector);
  */
 extern CBoolean sel_isEqual(ObjectiveCMethodSelector lhs, ObjectiveCMethodSelector rhs);
 
-#if !defined(nil)
+#define naught (id)0
 
-#define nil (id)0
-
-#endif
-
-#if !defined(Nil)
-
-#define Nil (Class)0
-
-#endif
+#define Naught (Class)0
 
 C_ASSUME_NONNULL_END
 

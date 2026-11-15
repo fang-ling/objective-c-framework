@@ -6,5 +6,5 @@ These macros define null values for classes and instances.
 
 ### Constants
 
-- ``ObjectiveCFramework/nil``
-- ``ObjectiveCFramework/Nil``
+- ``ObjectiveCFramework/naught``
+- ``ObjectiveCFramework/Naught``
