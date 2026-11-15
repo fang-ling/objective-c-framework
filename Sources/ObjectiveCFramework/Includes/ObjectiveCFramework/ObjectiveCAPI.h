@@ -23,6 +23,8 @@
 
 C_ASSUME_NONNULL_BEGIN
 
+#define OBJECTIVE_C_DIRECT_METHOD __attribute__((objc_direct))
+
 #define _OBJECTIVE_C_ROOT_CLASS __attribute__((objc_root_class))
 
 #if DEBUG
