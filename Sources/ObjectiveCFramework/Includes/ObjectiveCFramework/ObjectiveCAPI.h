@@ -25,6 +25,13 @@ C_ASSUME_NONNULL_BEGIN
 
 #define _OBJECTIVE_C_ROOT_CLASS __attribute__((objc_root_class))
 
+#if DEBUG
+
+#define weakify(value) autoreleasepool {} __attribute__((objc_ownership(weak))) __typeof__(value) value ## _weak_ = (value);
+#define strongify(value) autoreleasepool {} __attribute__((objc_ownership(strong))) __typeof__(value) value = value ## _weak_;
+
+#endif
+
 /**
  * A pointer to an instance of a class.
  *
