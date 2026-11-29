@@ -26,7 +26,7 @@ let package = Package(
     .library(name: "ObjectiveCFramework", targets: ["ObjectiveCFramework"])
   ],
   dependencies: [
-    .package(path: "../c-framework")
+    .package(url: "https://github.com/fang-ling/c-framework.git", from: "0.0.0-snapshot.0")
   ],
   targets: [
     .target(
