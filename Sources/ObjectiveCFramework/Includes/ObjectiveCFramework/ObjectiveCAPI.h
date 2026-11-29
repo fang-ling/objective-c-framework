@@ -21,6 +21,12 @@
 
 #import <CFramework/CFramework.h>
 
+#if C_TARGET_OS_APPLE
+
+#import <objc/runtime.h>
+
+#endif
+
 C_ASSUME_NONNULL_BEGIN
 
 #define OBJECTIVE_C_DIRECT_METHOD __attribute__((objc_direct))
@@ -89,6 +95,10 @@ typedef SEL ObjectiveCMethodSelector;
 #define _ObjectiveCMethodGetName                   method_getName
 #define _ObjectiveCSelectorGetName                 sel_getName
 #define _ObjectiveCSelectorIsEqual                 sel_isEqual
+
+#define ObjectiveCObjectSetAssociatedObject(object, key, value, policy) objc_setAssociatedObject(object, key, value, policy)
+
+#if !C_TARGET_OS_APPLE
 
 /**
  * Returns the name of a class.
@@ -245,9 +255,19 @@ extern CString sel_getName(ObjectiveCMethodSelector selector);
  */
 extern CBoolean sel_isEqual(ObjectiveCMethodSelector lhs, ObjectiveCMethodSelector rhs);
 
+#endif
+
 #define naught (id)0
 
 #define Naught (Class)0
+
+#if C_TARGET_OS_APPLE
+
+typedef objc_AssociationPolicy ObjectiveCAssociationPolicy;
+
+#define ObjectiveCAssociationPolicyRetainNonatomic OBJC_ASSOCIATION_RETAIN_NONATOMIC
+
+#endif
 
 C_ASSUME_NONNULL_END
 
