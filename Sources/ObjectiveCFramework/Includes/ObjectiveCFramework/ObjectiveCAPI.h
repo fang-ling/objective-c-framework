@@ -38,6 +38,11 @@ C_ASSUME_NONNULL_BEGIN
 #define weakify(value) autoreleasepool {} __attribute__((objc_ownership(weak))) __typeof__(value) value ## _weak_ = (value);
 #define strongify(value) autoreleasepool {} __attribute__((objc_ownership(strong))) __typeof__(value) value = value ## _weak_;
 
+#else
+
+#define weakify(value) try {} @catch (...) {} __attribute__((objc_ownership(weak))) __typeof__(value) value ## _weak_ = (value);
+#define strongify(value) try {} @catch (...) {} __attribute__((objc_ownership(strong))) __typeof__(value) value = value ## _weak_;
+
 #endif
 
 /**
