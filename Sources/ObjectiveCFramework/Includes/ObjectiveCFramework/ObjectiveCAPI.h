@@ -45,6 +45,8 @@ C_ASSUME_NONNULL_BEGIN
 
 #endif
 
+#define unsafeunretained __unsafe_unretained
+
 /**
  * A pointer to an instance of a class.
  *
